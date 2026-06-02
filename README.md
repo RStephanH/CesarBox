@@ -26,6 +26,69 @@ CesarBox/
 - Java 17+ (`java --version`)
 - Gradle 8+ (`gradle --version`)
 
+## Environment Setup with SDKMAN!
+
+If Java 17 and Gradle 8 are not installed on your system, you can use SDKMAN! to install and manage the required versions.
+
+### Install SDKMAN!
+
+```bash
+curl -s "https://get.sdkman.io" | bash
+source "$HOME/.sdkman/bin/sdkman-init.sh"
+```
+
+Verify installation:
+
+```bash
+sdk version
+```
+
+### Install Required Versions
+
+```bash
+sdk install java 17.0.17-tem
+sdk install gradle 8.14.3
+```
+
+### Activate the Project Environment
+
+This project includes a `.sdkmanrc` file containing the required Java and Gradle versions.
+
+Enable automatic environment switching:
+
+```bash
+sdk config
+```
+
+Set:
+
+```text
+sdkman_auto_env=true
+```
+
+Then inside the project directory:
+
+```bash
+sdk env install
+sdk env
+```
+
+Verify the active versions:
+
+```bash
+java --version
+gradle --version
+```
+
+### Manual Activation
+
+If automatic environment switching is disabled:
+
+```bash
+sdk use java 17.0.17-tem
+sdk use gradle 8.14.3
+```
+
 ### Build
 
 ```bash
